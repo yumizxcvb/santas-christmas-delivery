@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Santa's Christmas Delivery - 適合國小學生的可愛聖誕節英文闖關遊戲！幫聖誕老人把禮物送到 30 戶人家吧！" />
+  <meta name="theme-color" content="#3c528f" />
+  <title>Santa's Christmas Delivery 🎄 聖誕節英文闖關遊戲</title>
+
+  <!-- Inline favicon so zero broken links anywhere -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff758f'/%3E%3Cpath d='M16 32c0-11 7-18 16-18s16 7 16 18z' fill='%23e63956'/%3E%3Ccircle cx='49' cy='21' r='6' fill='%23fff8f0'/%3E%3Crect x='13' y='30' width='38' height='8' rx='4' fill='%23fff8f0'/%3E%3Ccircle cx='32' cy='43' r='11' fill='%23ffe0cc'/%3E%3Cpath d='M21 44c0 9 5 13 11 13s11-4 11-13c-3 3-7 4-11 4s-8-1-11-4z' fill='%23fff8f0'/%3E%3Ccircle cx='28' cy='42' r='1.8' fill='%232e2c44'/%3E%3Ccircle cx='36' cy='42' r='1.8' fill='%232e2c44'/%3E%3Ccircle cx='32' cy='46' r='2.5' fill='%23ff6f7d'/%3E%3C/svg%3E" />
+
+  <!-- Rounded kid-friendly fonts with safe system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./src/styles/theme.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/animations.css" />
+</head>
+<body>
+  <!-- Ambient falling snow & twinkling stars layer -->
+  <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+  <div id="stars-layer" class="stars-layer" aria-hidden="true"></div>
+
+  <!-- App Root -->
+  <main id="app" class="app-root">
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="screen-start" class="screen screen-start active" aria-label="開始畫面">
+      <div class="start-garland" aria-hidden="true">
+        <span class="bulb b-coral"></span>
+        <span class="bulb b-gold"></span>
+        <span class="bulb b-mint"></span>
+        <span class="bulb b-sky"></span>
+        <span class="bulb b-pink"></span>
+        <span class="bulb b-gold"></span>
+        <span class="bulb b-mint"></span>
+        <span class="bulb b-coral"></span>
+        <span class="bulb b-sky"></span>
+        <span class="bulb b-pink"></span>
+      </div>
+
+      <button id="btn-sound-start" class="floating-sound-btn" type="button" aria-label="切換音效">
+        <span class="sound-icon">🔊</span>
+        <span class="sound-label">音效開</span>
+      </button>
+
+      <div class="start-card">
+        <div class="start-badge">✨ Christmas English Adventure ✨</div>
+
+        <h1 class="game-title">
+          <span class="title-line-top">Santa's</span>
+          <span class="title-line-bottom">Christmas Delivery</span>
+        </h1>
+        <p class="game-subtitle">聖誕老人大送禮・聖誕節英文闖關遊戲</p>
+
+        <div id="start-santa-stage" class="start-santa-stage" aria-hidden="true">
+          <!-- Cute Q-version Santa + sleigh + snow hill injected by JS -->
+        </div>
+
+        <p class="start-story">
+          聖誕節前夕，聖誕老人要把禮物送到 <strong>30 戶人家</strong>！<br />
+          快回答英文問題，幫他把禮物安全送進煙囪吧！🎁
+        </p>
+
+        <div class="start-chips" aria-label="遊戲特色">
+          <div class="info-chip chip-pink">🏠 30 戶可愛房子</div>
+          <div class="info-chip chip-mint">📚 50 題隨機抽 30 題</div>
+          <div class="info-chip chip-gold">🎯 4 大有趣題型</div>
+        </div>
+
+        <button id="btn-start-game" class="btn-primary btn-start" type="button">
+          <span class="btn-icon">🎄</span>
+          <span>Start Game 開始遊戲</span>
+          <span class="btn-icon">🎁</span>
+        </button>
+
+        <div class="start-legend">
+          <span>🖼️ 圖片猜單字</span>
+          <span>✏️ 英文拼字</span>
+          <span>💡 單字意思</span>
+          <span>🔤 英翻中</span>
+        </div>
+      </div>
+
+      <div class="start-hills" aria-hidden="true"></div>
+    </section>
+
+    <!-- ==================== VILLAGE MAP SCREEN ==================== -->
+    <section id="screen-village" class="screen screen-village" aria-label="聖誕村莊地圖">
+      <header class="hud-bar">
+        <div class="hud-left">
+          <button id="btn-home" class="hud-btn hud-brand" type="button" title="回到首頁">
+            <span class="brand-emoji">🎅</span>
+            <span class="brand-text">Christmas Delivery</span>
+          </button>
+        </div>
+
+        <div class="hud-center">
+          <div class="progress-pill" aria-label="配送進度">
+            <div class="progress-pill-top">
+              <span class="progress-title">🎁 配送進度</span>
+              <span id="hud-progress-text" class="progress-count">0 / 30</span>
+            </div>
+            <div class="progress-track">
+              <div id="hud-progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="score-pills">
+            <div class="score-pill pill-correct" title="答對題數">
+              <span>✓</span>
+              <strong id="hud-correct">0</strong>
+            </div>
+            <div class="score-pill pill-wrong" title="答錯題數">
+              <span>✗</span>
+              <strong id="hud-wrong">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-auto-next" class="hud-btn toggle-on" type="button" title="答題後是否自動前往下一戶">
+            <span>⚡</span>
+            <span class="hud-btn-label" id="auto-next-label">自動下一題</span>
+          </button>
+          <button id="btn-sound-village" class="hud-btn" type="button" aria-label="切換音效">
+            <span class="sound-icon">🔊</span>
+            <span class="hud-btn-label sound-label">音效開</span>
+          </button>
+          <button id="btn-restart-village" class="hud-btn hud-btn-warn" type="button" title="重新開始遊戲">
+            <span>🔄</span>
+            <span class="hud-btn-label">重新開始</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="village-banner">
+        <div class="village-banner-text">
+          <h2 id="village-heading">🎄 點一戶人家，幫聖誕老人送禮物吧！</h2>
+          <p id="village-subheading">閃閃發光的是下一戶喔！也可以自由點選任何還沒送過禮物的房子。</p>
+        </div>
+        <button id="btn-next-house" class="btn-next-quick" type="button">
+          <span>🛷 前往第 <strong id="next-house-num">1</strong> 戶</span>
+        </button>
+      </div>
+
+      <div class="village-map-wrap">
+        <div id="village-grid" class="village-grid" role="grid" aria-label="30 戶聖誕村莊房子">
+          <!-- 30 adorable interactive houses injected by JS -->
+        </div>
+      </div>
+
+      <div class="village-footer-note">
+        <span>🏠 未配送</span>
+        <span class="dot-delivered">💡 已送達（答對）</span>
+        <span class="dot-missed">❄️ 滑倒過（答錯）</span>
+      </div>
+    </section>
+
+    <!-- ==================== QUESTION MODAL ==================== -->
+    <div id="quiz-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quiz-prompt-text" hidden>
+      <div class="quiz-card">
+        <div class="quiz-card-top">
+          <div class="quiz-badges">
+            <span id="quiz-house-badge" class="badge badge-house">🏠 House #1</span>
+            <span id="quiz-type-badge" class="badge badge-type">Picture Quiz</span>
+          </div>
+          <div class="quiz-top-right">
+            <span id="quiz-progress-mini" class="quiz-progress-mini">1 / 30</span>
+            <button id="btn-close-quiz" class="btn-icon-close" type="button" title="暫時返回村莊地圖" aria-label="返回村莊地圖">✕</button>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <p id="quiz-sub-hint" class="quiz-sub-hint">猜猜這個黑色剪影是什麼呢？</p>
+          <h2 id="quiz-prompt-text" class="quiz-prompt-text">What is it?</h2>
+
+          <!-- Dynamic visual stimulus area (silhouette / word / Chinese card) -->
+          <div id="quiz-visual" class="quiz-visual"></div>
+
+          <!-- 4 Answer buttons -->
+          <div id="quiz-options" class="quiz-options" role="group" aria-label="選項">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DELIVERY ANIMATION STAGE ==================== -->
+    <div id="delivery-overlay" class="delivery-overlay" role="status" aria-live="polite" hidden>
+      <div id="delivery-card" class="delivery-card">
+        <div id="delivery-confetti" class="delivery-confetti" aria-hidden="true"></div>
+        <div id="delivery-badge" class="delivery-result-badge">Great Job!</div>
+        <p id="delivery-message" class="delivery-message">聖誕老人成功把禮物送進煙囪啦！</p>
+
+        <div id="delivery-stage" class="delivery-stage">
+          <!-- Close-up animated house, chimney, Santa & gift injected by JS -->
+        </div>
+
+        <div id="delivery-answer-box" class="delivery-answer-box" hidden>
+          <span class="answer-box-label">正確答案</span>
+          <strong id="delivery-correct-text">stocking</strong>
+        </div>
+
+        <div class="delivery-actions">
+          <div class="auto-progress-wrap" id="auto-progress-wrap">
+            <div id="auto-progress-bar" class="auto-progress-bar"></div>
+          </div>
+          <div class="delivery-btn-row">
+            <button id="btn-delivery-map" class="btn-secondary" type="button">🗺️ 看村莊</button>
+            <button id="btn-delivery-next" class="btn-primary btn-sm" type="button">下一戶 ➜</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GAME CLEAR SCREEN ==================== -->
+    <section id="screen-result" class="screen screen-result" aria-label="過關畫面">
+      <div id="result-confetti" class="result-confetti" aria-hidden="true"></div>
+
+      <div class="result-card">
+        <div class="result-stars" id="result-stars" aria-label="評價星星">
+          <!-- 3 animated stars -->
+        </div>
+
+        <h1 class="result-title">Merry Christmas!</h1>
+        <p id="result-subtitle" class="result-subtitle">你幫聖誕老人完成 30 戶配送任務囉！</p>
+
+        <div id="result-santa-stage" class="result-santa-stage" aria-hidden="true"></div>
+
+        <div class="result-stats-grid">
+          <div class="stat-box stat-total">
+            <span class="stat-icon">🏠</span>
+            <strong id="result-total">30 / 30</strong>
+            <span class="stat-label">完成戶數</span>
+          </div>
+          <div class="stat-box stat-correct">
+            <span class="stat-icon">✅</span>
+            <strong id="result-correct">0</strong>
+            <span class="stat-label">答對題數</span>
+          </div>
+          <div class="stat-box stat-wrong">
+            <span class="stat-icon">😅</span>
+            <strong id="result-wrong">0</strong>
+            <span class="stat-label">答錯題數</span>
+          </div>
+          <div class="stat-box stat-acc">
+            <span class="stat-icon">⭐</span>
+            <strong id="result-accuracy">0%</strong>
+            <span class="stat-label">正確率</span>
+          </div>
+        </div>
+
+        <div class="result-breakdown">
+          <h3>📊 四大題型表現</h3>
+          <div id="result-type-bars" class="type-bars"></div>
+        </div>
+
+        <div id="result-review-section" class="result-review-section" hidden>
+          <h3>📝 錯題小複習（再記一次就更厲害囉！）</h3>
+          <ul id="result-review-list" class="review-list"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-play-again" class="btn-primary btn-start" type="button">
+            <span>🎁</span>
+            <span>再玩一次（重新抽 30 題）</span>
+          </button>
+          <button id="btn-view-village" class="btn-secondary" type="button">
+            <span>🏘️</span>
+            <span>看看點亮的聖誕村莊</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Restart confirm modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="confirm-card">
+      <div class="confirm-emoji">🎅</div>
+      <h3>確定要重新開始嗎？</h3>
+      <p>重新開始後會清掉目前的進度，並重新隨機抽出 30 道題目喔！</p>
+      <div class="confirm-actions">
+        <button id="btn-confirm-cancel" class="btn-secondary" type="button">繼續遊戲</button>
+        <button id="btn-confirm-yes" class="btn-primary btn-sm" type="button">重新開始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts loaded in clean dependency order (works both on Vercel/HTTPS AND direct file:// open!) -->
+  <script src="./src/data/questions.js"></script>
+  <script src="./src/assets/silhouettes.js"></script>
+  <script src="./src/assets/illustrations.js"></script>
+  <script src="./src/audio/sound.js"></script>
+  <script src="./src/game/engine.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>
