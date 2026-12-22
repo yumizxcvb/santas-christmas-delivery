@@ -1,0 +1,11 @@
+{
+  "name": "santas-christmas-delivery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Santa's Christmas Delivery - Interactive Christmas English Quiz Game for Elementary School Students",
+  "scripts": {
+    "build": "echo Static site ready - no build step required.",
+    "dev": "echo Open index.html directly or serve with any static server."
+  },
+  "keywords": ["christmas", "english-learning", "quiz-game", "education", "elementary"]
+}
